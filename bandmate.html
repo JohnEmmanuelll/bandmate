@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BandMate</title>
+    <link rel="icon" href="Gemini_Generated_Image_itrmwfitrmwfitrm-removebg-preview.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            border: 10px solid white;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 20s infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-100px) translateX(50px) rotate(90deg); }
+            50% { transform: translateY(-50px) translateX(100px) rotate(180deg); }
+            75% { transform: translateY(-150px) translateX(50px) rotate(270deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-text {
+            text-align: center;
+            font-size: 60px;
+            font-weight: 900;
+            margin: 30px auto;
+            background: linear-gradient(90deg, #667eea, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 10px 40px rgba(240, 147, 251, 0.6));
+            animation: floatLogo 3s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            padding-bottom: 10px;
+            animation: fadeInDown 1s ease-in;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome {
+            font-size: 50px;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+
+        .description {
+            font-size: 18px;
+            color: #fbfbfb;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .tutorial {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(240, 147, 251, 0.2));
+            border: 2px solid rgba(102, 126, 234, 0.4);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 10px auto;
+            max-width: 800px;
+            line-height: 1.8;
+        }
+
+        .main-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+            margin-bottom: 100px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 30px 40px;
+            font-size: 22px;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.4);
+        }
+
+        .btn-back {
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            padding: 15px 30px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeInUp 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .level-card {
+            background: linear-gradient(135deg, rgba(13, 29, 98, 0.25), rgba(118, 75, 162, 0.25));
+            border: 3px solid rgba(102, 126, 234, 0.5);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 20px 0;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .level-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .action-buttons .btn {
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+            padding: 20px 30px;
+            font-size: 18px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Gamification elements */
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin: 5px;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .score-display {
+            font-size: 36px;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            margin: 20px 0;
+        }
+
+        /* Tuner styles */
+        .tuner-visual {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(240, 147, 251, 0.2));
+            border: 3px solid rgba(102, 126, 234, 0.5);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .frequency-display {
+            font-size: 64px;
+            font-weight: 800;
+            margin: 20px 0;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .note-display {
+            font-size: 96px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .tuning-indicator {
+            width: 100%;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            position: relative;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .tuning-needle {
+            width: 4px;
+            height: 100%;
+            background: white;
+            position: absolute;
+            left: 50%;
+            transition: all 0.2s;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+
+        .tuning-status {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .tuning-status.flat {
+            background: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .tuning-status.sharp {
+            background: rgba(245, 158, 11, 0.3);
+            color: #f59e0b;
+        }
+
+        .tuning-status.perfect {
+            background: rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+        }
+
+        .instrument-parts {
+            display: grid;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .part-button {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            border: 3px solid rgba(102, 126, 234, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            position: relative;
+        }
+
+        .part-button:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.5), rgba(118, 75, 162, 0.5));
+            transform: scale(1.05);
+        }
+
+        .part-button.active {
+            border-color: #f093fb;
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.5), rgba(245, 87, 108, 0.5));
+            box-shadow: 0 0 30px rgba(240, 147, 251, 0.6);
+        }
+
+        .part-button.tuned {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.5), rgba(16, 185, 129, 0.5));
+            border-color: #22c55e;
+        }
+
+        .part-button.tuned::after {
+            content: '✓';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px;
+            color: #22c55e;
+        }
+
+        /* Voice tuner key selection */
+        .key-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .key-btn {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border: 3px solid rgba(240, 147, 251, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .key-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.6);
+        }
+
+        .key-btn.selected {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: #667eea;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.8);
+        }
+
+        /* Chord library */
+        .song-list {
+            display: grid;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .song-item {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            border: 3px solid rgba(102, 126, 234, 0.6);
+            padding: 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .song-item:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.5), rgba(118, 75, 162, 0.5));
+            transform: translateX(10px) scale(1.02);
+        }
+
+        .chord-display {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.2), rgba(79, 172, 254, 0.2));
+            border: 3px solid rgba(240, 147, 251, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            line-height: 2;
+            font-size: 18px;
+        }
+
+        .chord {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            display: inline-block;
+            margin: 0 5px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .lyrics-line {
+            margin: 15px 0;
+        }
+
+        /* Metronome */
+        .metronome-container {
+            text-align: center;
+        }
+
+        .bpm-display {
+            font-size: 72px;
+            font-weight: 800;
+            margin: 5px 0;
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metronome-input {
+            background: rgba(102, 126, 234, 0.2);
+            border: 2px solid rgba(102, 126, 234, 0.5);
+            color: white;
+            padding: 15px 25px;
+            font-size: 20px;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            margin: 10px;
+        }
+
+        .metronome-beat {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 30px auto;
+            transition: all 0.1s;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .metronome-beat.active {
+            transform: scale(1.3);
+            box-shadow: 0 0 60px rgba(240, 147, 251, 0.8);
+        }
+
+        /* Congratulations modal */
+        .congrats-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95));
+            border: 3px solid #f093fb;
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            z-index: 1000;
+            animation: modalPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes modalPop {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .congrats-emoji {
+            font-size: 120px;
+            animation: rotate 1s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="home" class="screen active">
+            <div class="header">
+                <img src="Gemini_Generated_Image_itrmwfitrmwfitrm-removebg-preview.png" class="logo-text" alt="BandMate Logo" width="300px">
+                <h1 class="welcome">Welcome to BandMate!</h1>
+                <p class="description">
+                    Your ultimate music companion for learning, tuning, and playing. 
+                    Everything a musician needs in one place!
+                </p>
+                
+                <div class="tutorial">
+                    <h3 style="color: #f093fb; margin-bottom: 15px; font-size: 24px;">📱 How to Use BandMate</h3>
+                    <p style="font-size: 16px;">
+                        • <strong>Music Theory</strong>: Master fundamentals with 10 interactive lessons and quizzes<br>
+                        • <strong>Tuners</strong>: Tune your guitar, drums, or voice with real-time pitch detection<br>
+                        • <strong>Chord Library</strong>: Find chords and lyrics for your favorite songs<br>
+                        • <strong>Metronome</strong>: Keep perfect time with our customizable metronome
+                    </p>
+                </div>
+            </div>
+
+            <div class="main-buttons">
+                <button class="btn" onclick="showScreen('music-theory-menu')">🎓 Music Theory</button>
+                <button class="btn" onclick="showScreen('tuners-menu')">🎸 Tuners</button>
+                <button class="btn btn-secondary" onclick="showScreen('chord-library')">📖 Chord Library</button>
+                <button class="btn btn-secondary" onclick="showScreen('metronome')">⏱️ Metronome</button>
+            </div>
+        </div>
+
+        <!-- Music Theory Menu -->
+        <div id="music-theory-menu" class="screen">
+            <button class="btn btn-back" onclick="showScreen('home')">← Back to Home</button>
+            <div class="level-card">
+                <h1 class="welcome">🎓 Music Theory</h1>
+                <p class="description">Start your musical journey with 10 interactive lessons!</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="theory-progress" style="width: 0%">0/10</div>
+                </div>
+                <div class="score-display">🌟 Score: <span id="theory-score">0</span></div>
+            </div>
+            <div class="main-buttons">
+                <button class="btn" onclick="startMusicTheory()">Start Learning →</button>
+            </div>
+        </div>
+
+        <!-- Music Theory Lesson/Quiz Section -->
+        <div id="music-theory-game" class="screen">
+            <button class="btn btn-back" onclick="showScreen('music-theory-menu')">← Back</button>
+            <div class="level-card">
+                <h1 class="welcome" id="theory-title">Music Theory</h1>
+            </div>
+            <div id="theory-content"></div>
+            <div id="theory-actions" class="action-buttons"></div>
+        </div>
+
+        <!-- Tuners Menu -->
+        <div id="tuners-menu" class="screen">
+            <button class="btn btn-back" onclick="showScreen('home')">← Back to Home</button>
+            <div class="level-card">
+                <h1 class="welcome">🎸 Tuners</h1>
+                <p class="description">Select your instrument to start tuning</p>
+            </div>
+            <div class="main-buttons">
+                <button class="btn" onclick="showScreen('guitar-tuner-menu')">🎸 Guitar Tuner</button>
+                <button class="btn" onclick="startDrumTuner()">🥁 Drum Tuner</button>
+                <button class="btn btn-secondary" onclick="showScreen('voice-tuner-select')">🎤 Voice Tuner</button>
+            </div>
+        </div>
+
+        <!-- Guitar Tuner Menu -->
+        <div id="guitar-tuner-menu" class="screen">
+            <button class="btn btn-back" onclick="showScreen('tuners-menu')">← Back</button>
+            <div class="level-card">
+                <h1 class="welcome">🎸 Guitar Tuner</h1>
+                <p class="description">Choose your guitar type</p>
+            </div>
+            <div class="main-buttons">
+                <button class="btn" onclick="startGuitarTuner('electric')">⚡ Electric Guitar</button>
+                <button class="btn" onclick="startGuitarTuner('bass')">🎸 Bass Guitar</button>
+                <button class="btn btn-secondary" onclick="startGuitarTuner('acoustic')">🎵 Acoustic Guitar</button>
+            </div>
+        </div>
+
+        <!-- Guitar Tuner -->
+        <div id="guitar-tuner" class="screen">
+            <button class="btn btn-back" onclick="stopTuner(); showScreen('guitar-tuner-menu')">← Back</button>
+            <div class="level-card">
+                <h1 class="welcome" id="guitar-type-title">Guitar Tuner</h1>
+                <p class="description">🎯 Click on a string to tune it</p>
+            </div>
+            <div class="level-card">
+                <div class="tuner-visual">
+                    <h2 style="color: #4facfe; font-size: 28px; margin-bottom: 20px;">🎯 Current String</h2>
+                    <div class="note-display" id="target-note">E</div>
+                    <div class="frequency-display" id="detected-freq">-- Hz</div>
+                    <div class="tuning-indicator">
+                        <div class="tuning-needle" id="tuning-needle"></div>
+                    </div>
+                    <div class="tuning-status" id="tuning-status">Select a string below</div>
+                </div>
+                <div class="instrument-parts" id="guitar-strings"></div>
+            </div>
+        </div>
+
+        <!-- Drum Tuner -->
+        <div id="drum-tuner" class="screen">
+            <button class="btn btn-back" onclick="stopTuner(); showScreen('tuners-menu')">← Back</button>
+            <div class="level-card">
+                <h1 class="welcome">🥁 Drum Tuner</h1>
+                <p class="description">🎯 Click on a drum part to tune it</p>
+            </div>
+            <div class="level-card">
+                <div class="tuner-visual">
+                    <h2 style="color: #4facfe; font-size: 28px; margin-bottom: 20px;">🥁 Current Drum</h2>
+                    <div class="note-display" id="drum-target">Select drum</div>
+                    <div class="frequency-display" id="drum-freq">-- Hz</div>
+                    <div class="tuning-indicator">
+                        <div class="tuning-needle" id="drum-needle"></div>
+                    </div>
+                    <div class="tuning-status" id="drum-status">Select a drum part below</div>
+                </div>
+                <div class="instrument-parts" id="drum-parts"></div>
+            </div>
+        </div>
+
+        <!-- Voice Tuner - Key Selection -->
+        <div id="voice-tuner-select" class="screen">
+            <button class="btn btn-back" onclick="showScreen('tuners-menu')">← Back</button>
+            <div class="level-card">
+                <h1 class="welcome">🎤 Voice Tuner</h1>
+                <p class="description">Choose a note to practice singing</p>
+            </div>
+            <div class="level-card">
+                <h3 style="color: #f093fb; font-size: 24px; margin-bottom: 20px;">🎵 Select Your Target Note</h3>
+                <div class="key-selector" id="voice-key-selector"></div>
+                <div class="action-buttons">
+                    <button class="btn" onclick="startVoiceTuner()">Start Singing →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Tuner -->
+        <div id="voice-tuner" class="screen">
+            <button class="btn btn-back" onclick="stopTuner(); showScreen('voice-tuner-select')">← Back</button>
+            <div class="level-card">
+                <h1 class="welcome">🎤 Voice Tuner</h1>
+            </div>
+            <div class="level-card">
+                <div class="tuner-visual">
+                    <h2 style="color: #4facfe; font-size: 28px; margin-bottom: 20px;">🎯 Target Note</h2>
+                    <div class="note-display" id="voice-target">G</div>
+                    <p style="font-size: 18px; color: #c4b5fd; margin: 20px 0;">Sing to match this note</p>
+                    <div class="frequency-display" id="voice-freq">-- Hz</div>
+                    <div class="tuning-indicator">
+                        <div class="tuning-needle" id="voice-needle"></div>
+                    </div>
+                    <div class="tuning-status" id="voice-status">Start singing...</div>
+                    <p style="font-size: 16px; color: #c4b5fd; margin-top: 20px;" id="voice-guidance">
+                        The indicator will help you adjust your pitch
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chord Library -->
+        <div id="chord-library" class="screen">
+            <button class="btn btn-back" onclick="showScreen('home')">← Back to Home</button>
+            <div class="level-card">
+                <h1 class="welcome">📖 Chord Library</h1>
+                <p class="description">Select a song to view chords and lyrics</p>
+            </div>
+            <div class="level-card">
+                <div class="song-list">
+                    <div class="song-item" onclick="selectSong('shut-up-and-dance')">🎵 Shut Up and Dance - Walk the Moon</div>
+                    <div class="song-item" style="opacity: 0.5; cursor: not-allowed;">🎵 Perfect - Ed Sheeran (Coming Soon)</div>
+                    <div class="song-item" style="opacity: 0.5; cursor: not-allowed;">🎵 Someone Like You - Adele (Coming Soon)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Song Detail -->
+        <div id="song-detail" class="screen">
+            <button class="btn btn-back" onclick="showScreen('chord-library')">← Back to Library</button>
+            <div class="level-card">
+                <h1 class="welcome" id="song-title">Song Title</h1>
+            </div>
+            <div class="main-buttons">
+                <button class="btn" onclick="selectInstrument('guitar')">🎸 Chords for Guitar</button> 
+                <button class="btn btn-secondary" onclick="selectInstrument('piano')">🎹 Chords for Piano</button>
+            </div>
+        </div>
+
+        <!-- Key Selection -->
+        <div id="key-selection" class="screen">
+            <button class="btn btn-back" onclick="showScreen('song-detail')">← Back</button>
+            <div class="level-card">
+                <h1 class="welcome">Select Key</h1>
+                <p class="description" id="instrument-type">Choose the key for your instrument</p>
+            </div>
+            <div class="level-card">
+                <div class="key-selector">
+                    <button class="key-btn" onclick="showChords('C')">C</button>
+                    <button class="key-btn" onclick="showChords('D')">D</button>
+                    <button class="key-btn" onclick="showChords('E')">E</button>
+                    <button class="key-btn" onclick="showChords('F')">F</button>
+                    <button class="key-btn" onclick="showChords('G')">G</button>
+                    <button class="key-btn" onclick="showChords('A')">A</button>
+                    <button class="key-btn" onclick="showChords('B')">B</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chords Display -->
+        <div id="chords-display" class="screen">
+            <button class="btn btn-back" onclick="showScreen('key-selection')">← Back</button>
+            <div class="level-card">
+                <h1 class="welcome" id="chords-title">Chords</h1>
+            </div>
+            <div class="level-card">
+                <div class="chord-display" id="chord-content"></div>
+            </div>
+        </div>
+
+        <!-- Metronome -->
+        <div id="metronome" class="screen">
+            <button class="btn btn-back" onclick="stopMetronome(); showScreen('home')">← Back to Home</button>
+            <div class="level-card">
+                <h1 class="welcome">⏱ METRONOME</h1>
+                <p class="description">Keep perfect time with our metronome</p>
+            </div>
+            <div class="level-card">
+                <div class="metronome-container">
+                    <div class="bpm-display" id="bpm-display">120</div>
+                    <div style="margin: 20px 0;">
+                        <label style="font-size: 18px; color: #c4b5fd;">BPM (Beats Per Minute)</label><br>
+                        <input type="number" class="metronome-input" id="bpm-input" value="120" min="30" max="300" onchange="updateBPM()">
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <label style="font-size: 18px; color: #c4b5fd;">Time Signature</label><br>
+                        <select class="metronome-input" id="time-signature" onchange="updateTimeSignature()">
+                            <option value="4">4/4</option>
+                            <option value="3">3/4</option>
+                            <option value="6">6/8</option>
+                            <option value="2">2/4</option>
+                        </select>
+                    </div>
+                    <div class="metronome-beat" id="metronome-beat"></div>
+                    <div class="action-buttons">
+                        <button class="btn" id="metronome-start" onclick="startMetronome()">▶️ Start</button>
+                        <button class="btn btn-secondary hidden" id="metronome-stop" onclick="stopMetronome()">⏸️ Stop</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize
+        window.onload = function() {
+            createParticles();
+            initVoiceKeySelector();
+            console.log('🎵 BandMate Enhanced loaded successfully!');
+        };
+
+        // Audio Context
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(frequency, duration, type = 'sine') {
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = type;
+            
+            gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+            
+            oscillator.start(audioCtx.currentTime);
+            oscillator.stop(audioCtx.currentTime + duration);
+        }
+
+        function playClickSound() {
+            playSound(800, 0.05, 'square');
+        }
+
+        function playCelebration() {
+            playSound(523.25, 0.15);
+            setTimeout(() => playSound(659.25, 0.15), 100);
+            setTimeout(() => playSound(783.99, 0.3), 200);
+        }
+
+        // Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 10 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.background = ['#667eea', '#764ba2', '#f093fb', '#f5576c'][Math.floor(Math.random() * 4)];
+                container.appendChild(particle);
+            }
+        }
+
+        // Navigation
+        function showScreen(screenId) {
+            playClickSound();
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // MUSIC THEORY - 10 Comprehensive Lessons
+        let currentLesson = 0;
+        let theoryScore = 0;
+        let completedLessons = 0;
+
+        const lessons = [
+            {
+                title: "Lesson 1: The Musical Alphabet 🎵",
+                content: "Music uses only 7 letters: A, B, C, D, E, F, and G. After G, it repeats back to A! Think of it like climbing a musical ladder. Each note has its own unique sound. This forms the foundation of all music!",
+                quiz: { 
+                    question: "What comes after the note G in the musical alphabet?", 
+                    options: ["H", "A", "Z", "C"], 
+                    correct: 1,
+                    tip: "Remember: The musical alphabet repeats!"
+                }
+            },
+            {
+                title: "Lesson 2: The Staff 📜",
+                content: "Music is written on a staff - 5 lines and 4 spaces! Notes sit on these lines and spaces to show their pitch (how high or low they sound). The higher on the staff, the higher the note sounds. It's like a musical map!",
+                quiz: { 
+                    question: "How many lines does a musical staff have?", 
+                    options: ["3", "4", "5", "6"], 
+                    correct: 2,
+                    tip: "Count the horizontal lines where notes sit!"
+                }
+            },
+            {
+                title: "Lesson 3: Treble Clef 🎼",
+                content: "The treble clef (𝄞) is for higher-pitched instruments like guitars, flutes, and violins. The lines spell: E-G-B-D-F (Every Good Boy Does Fine). The spaces spell: F-A-C-E. Easy to remember, right?",
+                quiz: { 
+                    question: "What do the spaces in treble clef spell?", 
+                    options: ["BEAD", "FACE", "CAGE", "DEAF"], 
+                    correct: 1,
+                    tip: "It's a word you use every day!"
+                }
+            },
+            {
+                title: "Lesson 4: Bass Clef 🎸",
+                content: "The bass clef (𝄢) is for lower-pitched instruments like bass guitars, cellos, and trombones. The lines spell: G-B-D-F-A (Good Boys Do Fine Always). The spaces spell: A-C-E-G. Now you know both clefs!",
+                quiz: { 
+                    question: "Which instruments typically use bass clef?", 
+                    options: ["Flute & Violin", "Bass Guitar & Cello", "Piano (right hand)", "Trumpet & Clarinet"], 
+                    correct: 1,
+                    tip: "Think LOW-pitched instruments!"
+                }
+            },
+            {
+                title: "Lesson 5: Note Values ⏱️",
+                content: "Notes tell us WHICH pitch to play, but also HOW LONG to play it! A whole note (𝅝) = 4 beats, half note (𝅗𝅥) = 2 beats, quarter note (♩) = 1 beat, eighth note (♪) = 1/2 beat. Like different lengths of musical time!",
+                quiz: { 
+                    question: "How many beats does a half note get?", 
+                    options: ["1 beat", "2 beats", "3 beats", "4 beats"], 
+                    correct: 1,
+                    tip: "HALF of 4 beats is..."
+                }
+            },
+            {
+                title: "Lesson 6: Time Signatures 🕐",
+                content: "Time signatures tell us how many beats in each measure! 4/4 means 4 beats per measure (most common, called 'common time'). 3/4 is waltz time (1-2-3, 1-2-3). The top number = beats per measure, bottom number = which note gets one beat!",
+                quiz: { 
+                    question: "In 4/4 time, how many beats are in each measure?", 
+                    options: ["2", "3", "4", "8"], 
+                    correct: 2,
+                    tip: "Look at the TOP number!"
+                }
+            },
+            {
+                title: "Lesson 7: Sharps & Flats ♯♭",
+                content: "Sharps (♯) raise a note by half a step (one fret on guitar). Flats (♭) lower a note by half a step. C♯ and D♭ are the SAME note! They're called 'enharmonic equivalents'. These fill in the gaps between natural notes!",
+                quiz: { 
+                    question: "What does a sharp (♯) symbol do to a note?", 
+                    options: ["Lowers it", "Raises it", "Doubles it", "Silences it"], 
+                    correct: 1,
+                    tip: "Think of sharp as 'sharper' = higher!"
+                }
+            },
+            {
+                title: "Lesson 8: Scales 🎹",
+                content: "A scale is a sequence of notes in ascending order. The major scale has a happy sound! Formula: Whole-Whole-Half-Whole-Whole-Whole-Half steps. C major scale: C-D-E-F-G-A-B-C (all white keys on piano!). Scales are the building blocks of melodies!",
+                quiz: { 
+                    question: "How many notes are in a complete major scale?", 
+                    options: ["5", "7", "8", "12"], 
+                    correct: 2,
+                    tip: "Start on C and count up to the next C!"
+                }
+            },
+            {
+                title: "Lesson 9: Chords 🎸",
+                content: "A chord is 3 or more notes played together! Major chords sound happy (like C-E-G). Minor chords sound sad (like A-C-E). Power chords (just root and fifth) sound powerful! Chords create harmony and support melodies!",
+                quiz: { 
+                    question: "What is the minimum number of notes needed to make a chord?", 
+                    options: ["2", "3", "4", "5"], 
+                    correct: 1,
+                    tip: "It's more than 2 but less than 4!"
+                }
+            },
+            {
+                title: "Lesson 10: Rhythm & Beats 🥁",
+                content: "Rhythm is the heartbeat of music! A beat is the steady pulse you tap your foot to. Tempo is the speed (measured in BPM - Beats Per Minute). Practice with a metronome to develop perfect timing! Good rhythm makes you groove!",
+                quiz: { 
+                    question: "What does BPM stand for?", 
+                    options: ["Beats Per Minute", "Bass Per Melody", "Band Practice Mode", "Basic Piano Method"], 
+                    correct: 0,
+                    tip: "It measures the speed of music!"
+                }
+            }
+        ];
+
+        function startMusicTheory() {
+            currentLesson = 0;
+            showLesson();
+        }
+
+        function showLesson() {
+            showScreen('music-theory-game');
+            const lesson = lessons[currentLesson];
+            document.getElementById('theory-title').textContent = lesson.title;
+            document.getElementById('theory-content').innerHTML = `
+                <div class="level-card">
+                    <h3 style="color: #4facfe; font-size: 22px; margin-bottom: 20px;">📖 Lesson Content</h3>
+                    <p style="font-size: 18px; line-height: 1.8; color: #c4b5fd;">${lesson.content}</p>
+                </div>
+            `;
+            document.getElementById('theory-actions').innerHTML = `
+                <button class="btn" onclick="proceedToQuiz()">Take the Quiz →</button>
+            `;
+        }
+
+        function proceedToQuiz() {
+            playClickSound();
+            const lesson = lessons[currentLesson];
+            document.getElementById('theory-content').innerHTML = `
+                <div class="level-card">
+                    <h3 style="color: #f5576c; font-size: 22px; margin-bottom: 20px;">🎯 Quiz Time!</h3>
+                    <p style="font-size: 20px; font-weight: 600; margin-bottom: 25px;">${lesson.quiz.question}</p>
+                    <p style="font-size: 16px; color: #ffd700; margin-bottom: 20px;">💡 ${lesson.quiz.tip}</p>
+                    <div style="display: grid; gap: 15px;" id="quiz-options">
+                        ${lesson.quiz.options.map((opt, idx) => 
+                            `<div class="part-button" onclick="checkQuizAnswer(${idx})">${opt}</div>`
+                        ).join('')}
+                    </div>
+                    <div id="quiz-feedback" style="margin-top: 20px; font-size: 20px; text-align: center; font-weight: 700;"></div>
+                </div>
+            `;
+            document.getElementById('theory-actions').innerHTML = '';
+        }
+
+        function checkQuizAnswer(selected) {
+            const lesson = lessons[currentLesson];
+            const options = document.querySelectorAll('#quiz-options .part-button');
+            const feedback = document.getElementById('quiz-feedback');
+
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+
+            if (selected === lesson.quiz.correct) {
+                options[selected].classList.add('tuned');
+                feedback.innerHTML = '✅ Correct! +10 points!';
+                feedback.style.color = '#22c55e';
+                theoryScore += 10;
+                completedLessons++;
+                playCelebration();
+            } else {
+                options[selected].style.background = 'linear-gradient(135deg, rgba(239, 68, 68, 0.5), rgba(220, 38, 38, 0.5))';
+                options[lesson.quiz.correct].classList.add('tuned');
+                feedback.innerHTML = '❌ Not quite. The correct answer is highlighted!';
+                feedback.style.color = '#ef4444';
+            }
+
+            updateTheoryProgress();
+
+            document.getElementById('theory-actions').innerHTML = `
+                <button class="btn btn-secondary" onclick="retakeLesson()">↻ Review Lesson</button>
+                <button class="btn" onclick="nextLesson()">Next Lesson →</button>
+            `;
+        }
+
+        function updateTheoryProgress() {
+            const progress = (completedLessons / lessons.length) * 100;
+            document.getElementById('theory-progress').style.width = progress + '%';
+            document.getElementById('theory-progress').textContent = `${completedLessons}/${lessons.length}`;
+            document.getElementById('theory-score').textContent = theoryScore;
+        }
+
+        function retakeLesson() {
+            playClickSound();
+            showLesson();
+        }
+
+        function nextLesson() {
+            playClickSound();
+            currentLesson++;
+            if (currentLesson >= lessons.length) {
+                showCongratsModal('🎓 Congratulations!', `You've completed all music theory lessons! Your score: ${theoryScore} points!`, 'music-theory-menu');
+            } else {
+                showLesson();
+            }
+        }
+
+        function showCongratsModal(title, message, returnScreen) {
+            const modal = document.createElement('div');
+            modal.className = 'congrats-modal';
+            modal.innerHTML = `
+                <div class="congrats-emoji">🎉</div>
+                <h2 style="font-size: 48px; margin: 20px 0; color: #ffd700;">${title}</h2>
+                <p style="font-size: 24px; margin: 20px 0;">${message}</p>
+                <button class="btn" onclick="this.parentElement.remove(); showScreen('${returnScreen}')">Continue</button>
+            `;
+            document.body.appendChild(modal);
+            playCelebration();
+        }
+
+        // TUNERS
+        let analyser, microphone, dataArray;
+        let tunerActive = false;
+        let currentPartIndex = 0;
+        let currentGuitarType = '';
+        let selectedVoiceNote = 4; // Default to G
+
+        const guitarStrings = {
+            electric: [
+                { note: 'E', freq: 82.41, name: 'Low E (6th string)' },
+                { note: 'A', freq: 110.00, name: 'A (5th string)' },
+                { note: 'D', freq: 146.83, name: 'D (4th string)' },
+                { note: 'G', freq: 196.00, name: 'G (3rd string)' },
+                { note: 'B', freq: 246.94, name: 'B (2nd string)' },
+                { note: 'E', freq: 329.63, name: 'High E (1st string)' }
+            ],
+            bass: [
+                { note: 'E', freq: 41.20, name: 'Low E (4th string)' },
+                { note: 'A', freq: 55.00, name: 'A (3rd string)' },
+                { note: 'D', freq: 73.42, name: 'D (2nd string)' },
+                { note: 'G', freq: 98.00, name: 'G (1st string)' }
+            ],
+            acoustic: [
+                { note: 'E', freq: 82.41, name: 'Low E (6th string)' },
+                { note: 'A', freq: 110.00, name: 'A (5th string)' },
+                { note: 'D', freq: 146.83, name: 'D (4th string)' },
+                { note: 'G', freq: 196.00, name: 'G (3rd string)' },
+                { note: 'B', freq: 246.94, name: 'B (2nd string)' },
+                { note: 'E', freq: 329.63, name: 'High E (1st string)' }
+            ]
+        };
+
+        const drumParts = [
+            { note: 'Snare', freq: 200, name: 'Snare Drum', range: [180, 220] },
+            { note: 'High Tom', freq: 150, name: 'High Tom', range: [130, 170] },
+            { note: 'Mid Tom', freq: 120, name: 'Mid Tom', range: [100, 140] },
+            { note: 'Floor Tom', freq: 90, name: 'Floor Tom', range: [70, 110] },
+            { note: 'Kick', freq: 60, name: 'Kick Drum', range: [40, 80] }
+        ];
+
+        const voiceNotes = [
+            { note: 'C4', freq: 261.63 },
+            { note: 'D4', freq: 293.66 },
+            { note: 'E4', freq: 329.63 },
+            { note: 'F4', freq: 349.23 },
+            { note: 'G4', freq: 392.00 },
+            { note: 'A4', freq: 440.00 },
+            { note: 'B4', freq: 493.88 },
+            { note: 'C5', freq: 523.25 }
+        ];
+
+        function initVoiceKeySelector() {
+            const selector = document.getElementById('voice-key-selector');
+            selector.innerHTML = voiceNotes.map((note, idx) => 
+                `<div class="key-btn ${idx === selectedVoiceNote ? 'selected' : ''}" onclick="selectVoiceNote(${idx})">${note.note}</div>`
+            ).join('');
+        }
+
+        function selectVoiceNote(idx) {
+            playClickSound();
+            selectedVoiceNote = idx;
+            document.querySelectorAll('#voice-key-selector .key-btn').forEach((btn, i) => {
+                btn.classList.toggle('selected', i === idx);
+            });
+        }
+
+        // Guitar Tuner
+        async function startGuitarTuner(type) {
+            currentGuitarType = type;
+            currentPartIndex = -1; // No string selected initially
+            showScreen('guitar-tuner');
+            
+            const titles = {
+                electric: '⚡ Electric Guitar Tuner',
+                bass: '🎸 Bass Guitar Tuner',
+                acoustic: '🎵 Acoustic Guitar Tuner'
+            };
+            document.getElementById('guitar-type-title').textContent = titles[type];
+
+            const strings = guitarStrings[type];
+            const stringsHtml = strings.map((str, idx) => `
+                <div class="part-button" id="guitar-string-${idx}" onclick="selectGuitarString(${idx})">
+                    ${str.name} - ${str.note}
+                </div>
+            `).join('');
+            document.getElementById('guitar-strings').innerHTML = stringsHtml;
+
+            await startMicrophone('guitar');
+        }
+
+        function selectGuitarString(idx) {
+            playClickSound();
+            currentPartIndex = idx;
+            document.querySelectorAll('#guitar-strings .part-button').forEach((btn, i) => {
+                btn.classList.remove('active');
+                if (i === idx) btn.classList.add('active');
+            });
+        }
+
+        // Drum Tuner
+        async function startDrumTuner() {
+            currentPartIndex = -1;
+            showScreen('drum-tuner');
+
+            const partsHtml = drumParts.map((part, idx) => `
+                <div class="part-button" id="drum-part-${idx}" onclick="selectDrumPart(${idx})">
+                    ${part.name}
+                </div>
+            `).join('');
+            document.getElementById('drum-parts').innerHTML = partsHtml;
+
+            await startMicrophone('drum');
+        }
+
+        function selectDrumPart(idx) {
+            playClickSound();
+            currentPartIndex = idx;
+            document.querySelectorAll('#drum-parts .part-button').forEach((btn, i) => {
+                btn.classList.remove('active');
+                if (i === idx) btn.classList.add('active');
+            });
+        }
+
+        // Voice Tuner
+        async function startVoiceTuner() {
+            showScreen('voice-tuner');
+            document.getElementById('voice-target').textContent = voiceNotes[selectedVoiceNote].note;
+            await startMicrophone('voice');
+        }
+
+        async function startMicrophone(mode) {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                microphone = audioCtx.createMediaStreamSource(stream);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 8192;
+                microphone.connect(analyser);
+                dataArray = new Uint8Array(analyser.frequencyBinCount);
+                tunerActive = true;
+
+                if (mode === 'guitar') detectGuitarPitch();
+                else if (mode === 'drum') detectDrumPitch();
+                else if (mode === 'voice') detectVoicePitch();
+            } catch (err) {
+                alert('Microphone access required for tuning!');
+            }
+        }
+
+        function detectGuitarPitch() {
+            if (!tunerActive) return;
+
+            if (currentPartIndex === -1) {
+                document.getElementById('tuning-status').textContent = 'Select a string to tune';
+                document.getElementById('tuning-status').className = 'tuning-status';
+                requestAnimationFrame(detectGuitarPitch);
+                return;
+            }
+
+            analyser.getByteFrequencyData(dataArray);
+            const freq = getFrequency();
+
+            if (freq > 0) {
+                const strings = guitarStrings[currentGuitarType];
+                const target = strings[currentPartIndex];
+                
+                document.getElementById('target-note').textContent = target.note;
+                document.getElementById('detected-freq').textContent = Math.round(freq) + ' Hz';
+
+                const cents = 1200 * Math.log2(freq / target.freq);
+                
+                const needle = document.getElementById('tuning-needle');
+                const offset = Math.max(-45, Math.min(45, cents * 0.8));
+                needle.style.left = `calc(50% + ${offset}%)`;
+
+                const status = document.getElementById('tuning-status');
+                if (Math.abs(cents) < 5) {
+                    status.textContent = '✓ Perfect!';
+                    status.className = 'tuning-status perfect';
+                    document.getElementById(`guitar-string-${currentPartIndex}`).classList.add('tuned');
+                    playSound(target.freq, 0.1);
+                } else if (cents < -5) {
+                    status.textContent = '↓ Too Flat - Tune Up';
+                    status.className = 'tuning-status flat';
+                } else {
+                    status.textContent = '↑ Too Sharp - Tune Down';
+                    status.className = 'tuning-status sharp';
+                }
+            }
+
+            requestAnimationFrame(detectGuitarPitch);
+        }
+
+        function detectDrumPitch() {
+            if (!tunerActive) return;
+
+            if (currentPartIndex === -1) {
+                document.getElementById('drum-status').textContent = 'Select a drum part to tune';
+                document.getElementById('drum-status').className = 'tuning-status';
+                requestAnimationFrame(detectDrumPitch);
+                return;
+            }
+
+            analyser.getByteFrequencyData(dataArray);
+            const freq = getFrequency();
+
+            if (freq > 0) {
+                const target = drumParts[currentPartIndex];
+                
+                document.getElementById('drum-target').textContent = target.note;
+                document.getElementById('drum-freq').textContent = Math.round(freq) + ' Hz';
+
+                const cents = 1200 * Math.log2(freq / target.freq);
+                
+                const needle = document.getElementById('drum-needle');
+                const offset = Math.max(-45, Math.min(45, cents * 0.5));
+                needle.style.left = `calc(50% + ${offset}%)`;
+
+                const status = document.getElementById('drum-status');
+                if (Math.abs(cents) < 15) {
+                    status.textContent = '✓ Perfect Pitch!';
+                    status.className = 'tuning-status perfect';
+                    document.getElementById(`drum-part-${currentPartIndex}`).classList.add('tuned');
+                    playSound(target.freq, 0.1, 'square');
+                } else if (cents < -15) {
+                    status.textContent = '↓ Tighten Drum Head';
+                    status.className = 'tuning-status flat';
+                } else {
+                    status.textContent = '↑ Loosen Drum Head';
+                    status.className = 'tuning-status sharp';
+                }
+            }
+
+            requestAnimationFrame(detectDrumPitch);
+        }
+
+        function detectVoicePitch() {
+            if (!tunerActive) return;
+
+            analyser.getByteFrequencyData(dataArray);
+            const freq = getFrequency();
+
+            if (freq > 0) {
+                const target = voiceNotes[selectedVoiceNote];
+                
+                document.getElementById('voice-target').textContent = target.note;
+                document.getElementById('voice-freq').textContent = Math.round(freq) + ' Hz';
+
+                const cents = 1200 * Math.log2(freq / target.freq);
+                
+                const needle = document.getElementById('voice-needle');
+                const offset = Math.max(-45, Math.min(45, cents * 0.8));
+                needle.style.left = `calc(50% + ${offset}%)`;
+
+                const status = document.getElementById('voice-status');
+                const guidance = document.getElementById('voice-guidance');
+                
+                if (Math.abs(cents) < 8) {
+                    status.textContent = '🎉 Perfect Pitch!';
+                    status.className = 'tuning-status perfect';
+                    guidance.textContent = '⭐ Amazing! You nailed it! Keep it up!';
+                    playSound(target.freq, 0.1);
+                } else if (cents < -8) {
+                    status.textContent = '↓ Too Low';
+                    status.className = 'tuning-status flat';
+                    guidance.textContent = '🎵 Sing higher to reach the target note';
+                } else {
+                    status.textContent = '↑ Too High';
+                    status.className = 'tuning-status sharp';
+                    guidance.textContent = '🎵 Sing lower to reach the target note';
+                }
+            }
+
+            requestAnimationFrame(detectVoicePitch);
+        }
+
+        function getFrequency() {
+            analyser.getByteFrequencyData(dataArray);
+            
+            let maxIndex = 0;
+            let maxValue = 0;
+            
+            for (let i = 4; i < dataArray.length / 2; i++) {
+                if (dataArray[i] > maxValue && dataArray[i] > 120) {
+                    maxValue = dataArray[i];
+                    maxIndex = i;
+                }
+            }
+            
+            if (maxValue === 0) return 0;
+            
+            const nyquist = audioCtx.sampleRate / 2;
+            const frequency = (maxIndex * nyquist) / dataArray.length;
+            
+            return frequency;
+        }
+
+        function stopTuner() {
+            tunerActive = false;
+            if (microphone) {
+                microphone.disconnect();
+                microphone.mediaStream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        // CHORD LIBRARY
+        let selectedSong = '';
+        let selectedInstrument = '';
+
+        function selectSong(song) {
+            playClickSound();
+            selectedSong = song;
+            showScreen('song-detail');
+            document.getElementById('song-title').textContent = 'Shut Up and Dance';
+        }
+
+        function selectInstrument(instrument) {
+            playClickSound();
+            selectedInstrument = instrument;
+            showScreen('key-selection');
+            document.getElementById('instrument-type').textContent = 
+                `Choose the key for ${instrument === 'guitar' ? 'Guitar' : 'Piano'}`;
+        }
+
+        function showChords(key) {
+            playClickSound();
+            showScreen('chords-display');
+            document.getElementById('chords-title').textContent = 
+                `Shut Up and Dance - ${selectedInstrument === 'guitar' ? 'Guitar' : 'Piano'} (Key of ${key})`;
+
+            const chordsData = {
+                guitar: {
+                    C: { verse: ['Am', 'F', 'C', 'G'], chorus: ['C', 'G', 'Am', 'F'] },
+                    D: { verse: ['Bm', 'G', 'D', 'A'], chorus: ['D', 'A', 'Bm', 'G'] },
+                    E: { verse: ['C#m', 'A', 'E', 'B'], chorus: ['E', 'B', 'C#m', 'A'] },
+                    F: { verse: ['Dm', 'Bb', 'F', 'C'], chorus: ['F', 'C', 'Dm', 'Bb'] },
+                    G: { verse: ['Em', 'C', 'G', 'D'], chorus: ['G', 'D', 'Em', 'C'] },
+                    A: { verse: ['F#m', 'D', 'A', 'E'], chorus: ['A', 'E', 'F#m', 'D'] },
+                    B: { verse: ['G#m', 'E', 'B', 'F#'], chorus: ['B', 'F#', 'G#m', 'E'] }
+                },
+                piano: {
+                    C: { verse: ['Am', 'F', 'C', 'G'], chorus: ['C', 'G', 'Am', 'F'] },
+                    D: { verse: ['Bm', 'G', 'D', 'A'], chorus: ['D', 'A', 'Bm', 'G'] },
+                    E: { verse: ['C#m', 'A', 'E', 'B'], chorus: ['E', 'B', 'C#m', 'A'] },
+                    F: { verse: ['Dm', 'Bb', 'F', 'C'], chorus: ['F', 'C', 'Dm', 'Bb'] },
+                    G: { verse: ['Em', 'C', 'G', 'D'], chorus: ['G', 'D', 'Em', 'C'] },
+                    A: { verse: ['F#m', 'D', 'A', 'E'], chorus: ['A', 'E', 'F#m', 'D'] },
+                    B: { verse: ['G#m', 'E', 'B', 'F#'], chorus: ['B', 'F#', 'G#m', 'E'] }
+                }
+            };
+
+            const chords = chordsData[selectedInstrument][key];
+            
+            document.getElementById('chord-content').innerHTML = `
+                <h3 style="color: #f093fb; font-size: 24px; margin-bottom: 20px;">🎵 Shut Up and Dance - Walk the Moon</h3>
+                
+                <h4 style="color: #4facfe; font-size: 20px; margin: 20px 0;">Verse:</h4>
+                <div class="lyrics-line">
+                    <span class="chord">${chords.verse[0]}</span> Oh don't you <span class="chord">${chords.verse[1]}</span> dare look back
+                </div>
+                <div class="lyrics-line">
+                    Just keep your <span class="chord">${chords.verse[2]}</span> eyes on <span class="chord">${chords.verse[3]}</span> me
+                </div>
+                <div class="lyrics-line">
+                    I said you're <span class="chord">${chords.verse[0]}</span> holding <span class="chord">${chords.verse[1]}</span> back
+                </div>
+                <div class="lyrics-line">
+                    She said shut <span class="chord">${chords.verse[2]}</span> up and dance with <span class="chord">${chords.verse[3]}</span> me
+                </div>
+
+                <h4 style="color: #4facfe; font-size: 20px; margin: 30px 0 20px 0;">Chorus:</h4>
+                <div class="lyrics-line">
+                    <span class="chord">${chords.chorus[0]}</span> This woman is my <span class="chord">${chords.chorus[1]}</span> destiny
+                </div>
+                <div class="lyrics-line">
+                    She said <span class="chord">${chords.chorus[2]}</span> oh oh <span class="chord">${chords.chorus[3]}</span> oh
+                </div>
+                <div class="lyrics-line">
+                    Shut <span class="chord">${chords.chorus[0]}</span> up and dance with <span class="chord">${chords.chorus[1]}</span> me
+                </div>
+                <div class="lyrics-line">
+                    We were <span class="chord">${chords.chorus[2]}</span> victims of the <span class="chord">${chords.chorus[3]}</span> night
+                </div>
+
+                <p style="margin-top: 30px; padding: 20px; background: rgba(102, 126, 234, 0.2); border-radius: 10px; font-size: 16px;">
+                    💡 <strong>Tip:</strong> Practice transitioning between chords slowly at first, then gradually increase your speed!
+                </p>
+            `;
+        }
+
+        // METRONOME
+        let metronomeInterval = null;
+        let metronomeBPM = 120;
+        let metronomeBeats = 4;
+        let currentBeat = 0;
+
+        function updateBPM() {
+            const input = document.getElementById('bpm-input');
+            metronomeBPM = Math.max(30, Math.min(300, parseInt(input.value) || 120));
+            input.value = metronomeBPM;
+            document.getElementById('bpm-display').textContent = metronomeBPM;
+            
+            if (metronomeInterval) {
+                stopMetronome();
+                startMetronome();
+            }
+        }
+
+        function updateTimeSignature() {
+            metronomeBeats = parseInt(document.getElementById('time-signature').value);
+            if (metronomeInterval) {
+                stopMetronome();
+                startMetronome();
+            }
+        }
+
+        function startMetronome() {
+            playClickSound();
+            currentBeat = 0;
+            const interval = 60000 / metronomeBPM;
+            
+            document.getElementById('metronome-start').classList.add('hidden');
+            document.getElementById('metronome-stop').classList.remove('hidden');
+            
+            metronomeInterval = setInterval(() => {
+                currentBeat = (currentBeat % metronomeBeats) + 1;
+                
+                const beat = document.getElementById('metronome-beat');
+                beat.classList.add('active');
+                
+                if (currentBeat === 1) {
+                    playSound(1000, 0.1, 'square');
+                } else {
+                    playSound(800, 0.1, 'square');
+                }
+                
+                setTimeout(() => beat.classList.remove('active'), 100);
+            }, interval);
+        }
+
+        function stopMetronome() {
+            playClickSound();
+            if (metronomeInterval) {
+                clearInterval(metronomeInterval);
+                metronomeInterval = null;
+            }
+            document.getElementById('metronome-start').classList.remove('hidden');
+            document.getElementById('metronome-stop').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
